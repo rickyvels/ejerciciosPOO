@@ -1,0 +1,96 @@
+#include <iostream>
+using namespace std;
+
+class cArreglo 
+{
+    
+    private:
+        int* datos;
+    public:
+        int tam;
+    cArreglo() // vacio
+    {
+        datos = nullptr;
+        tam = 0;
+    };
+    cArreglo(int tam2) //parametros
+    {
+        tam = tam2;
+        datos = new int(tam);
+        for (int i=0; i < tam; i++)
+        {
+            *(datos+i) = 0;
+        }
+    }
+    cArreglo( cArreglo* B) //copia
+    {
+        // (*B).tam  ==  B->tam;
+        tam = (*B).tam;
+        datos = new int(tam);
+        for (int i=0; i < tam; i++)
+        {
+            *(datos + i) = *(B->datos+i); 
+        }
+    }
+
+    ~cArreglo()
+    {
+        delete [] datos;
+        datos = nullptr;
+    }
+    void setElemento(int posicion, int valor)
+    {
+        if(posicion < tam)
+        {
+            datos[posicion] = valor;
+        }
+        else
+        {
+            cout << "Error fuera de rango" << endl;
+        }
+        return;
+    }
+    void imprimir()
+    {
+        for (int i=0; i<tam; i++)
+        {
+            cout << *(datos+i) << " ";
+        }
+    } 
+    int mayor()
+    {
+        int mejor = datos[0];
+        for (int i=1; i < tam; i++)
+        {
+            if (mejor < *(datos + i))
+            {
+                mejor = *(datos+i);
+            }
+        }
+        return mejor;
+    }
+    int menor()
+    {
+        int mejor = datos[0];
+        for (int i=1; i < tam; i++)
+        {
+            if (mejor > *(datos + i) )
+            {
+                mejor = *(datos + i);
+            }
+        }
+        return mejor;
+    }
+    void intercambiarExtremos()
+    {
+        // swap
+        int aux = *datos;
+        *datos = *(datos + tam-1);
+        *(datos+ tam-1) = aux;
+
+        //swap 2
+
+        return;      
+    }
+    // constructores, destructor y métodos
+};

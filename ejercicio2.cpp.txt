@@ -1,0 +1,115 @@
+#include <iostream>
+using namespace std;
+
+class cVector 
+{
+private:
+    int* datos;
+    int tam;
+public:
+    cVector() // vacio
+    {
+        datos = nullptr;
+        tam = 0;
+    };
+    cVector(int tam2)
+    {
+        tam = tam2;
+        datos = new int[tam];
+        for (int i=0; i < tam; i++)
+        {
+            *(datos+i) = 0;
+        }
+    }
+    cVector( cVector* B)
+    {
+        // (*B).tam  ==  B->tam;
+        tam = (*B).tam;
+        datos = new int[tam];
+        for (int i=0; i < tam; i++)
+        {
+            *(datos + i) = *(B->datos+i); 
+        }
+    }
+    ~cVector()
+    {
+        delete [] datos;
+        datos = nullptr;
+    }
+    void setElemento(int posicion, int valor)
+    {
+        if(posicion < tam)
+        {
+            datos[posicion] = valor;
+        }
+        else
+        {
+            cout << "Error fuera de rango" << endl;
+        }
+
+        return;
+    }
+    void imprimir()
+    {
+        for (int i=0; i<tam; i++)
+        {
+            cout << *(datos+i) << " ";
+        }
+    }
+    void agregarAlFinal(int valor)
+    {
+        int* aux = new int[tam+1];
+        for(int i=0; i<tam; i++)
+        {
+            *(aux+i) = *(datos+i);
+        }
+        *(aux+tam) = valor;
+        delete [] datos;
+        datos = aux;
+        tam++;
+    }
+    bool eliminarUltimo(int valor)
+    {
+        if ( tam > 0)
+        {
+            int* aux = new int[tam-1];
+            tam--;
+            for(int i=0; i<tam; i++)
+            {
+                *(aux+i) = *(datos+i);
+            }
+            delete [] datos; 
+            datos = aux;
+            return true;
+        }
+        else
+        {
+            return false;
+        }
+    }
+    int suma()
+    {
+        int suma = 0;
+        for(int i=0; i<tam; i++)
+        {
+            suma += *(datos+i)
+        }
+        
+        /*
+        for(int* puntero = datos; puntero < datos+tam; puntero = puntero + 1)
+        {
+            suma += *puntero;
+        }
+        */
+    }
+    int suma_posiciones_pares();
+    int suma_valores_pares();
+    int suma_memory_adress_pares();
+    
+};
+
+int main()
+{
+  cout << "Ingrese el tamaño del vector: ";
+  cout << 
+}
